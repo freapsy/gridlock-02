@@ -1,49 +1,32 @@
-# GRIDLOCK '02
+# GRIDLOCK ’02 FPS
 
-New York City, fall 2002. Skate through Hell’s Kitchen, take a cab through Midtown, or cross the bridge into New Jersey. There are twelve jobs to play through and a whole city to explore between them.
+A community fork of [**Bijan Bowen’s GRIDLOCK ’02**](https://github.com/OminousIndustries/gridlock-02) for Apple Silicon Macs. Walk through Midtown in first person, take the Civic down 46th Street or explore the shops around Hell’s Kitchen.
 
-<p align="center">
-  <a href="hells-kitchen.jpg"><img src="hells-kitchen.jpg" width="49%" alt="Skating toward a block party in Hell’s Kitchen"></a>
-  <a href="midtown.jpg"><img src="midtown.jpg" width="49%" alt="Driving a yellow cab through Midtown at dusk"></a>
-</p>
+![Midtown in the first-person Metal build](macos-fps/docs/first-person.jpg)
 
-This is the game from Bijan Bowen’s Claude Opus 5.6 test. The entire game lives in [`gridlock.cpp`](gridlock.cpp). It generates the streets, vehicles, people, sound effects and music at startup.
+## Play on your Mac
 
-## Optional first-person edition on Apple Silicon
-
-See [macos-fps](macos-fps/) for the community Metal version, build instructions, screenshots and credits. The original single-file game below still builds independently.
-
-## Run it on macOS
-
-You’ll need Apple’s Command Line Tools. If you don’t have them, run `xcode-select --install` in Terminal first.
-
-Choose **Code → Download ZIP**, unzip the folder, then open Terminal in the folder containing `gridlock.cpp` and run
+Use an Apple Silicon Mac with macOS 13 or later and Apple’s Command Line Tools. Install the tools with `xcode-select --install` if needed.
 
 ```sh
-clang++ -std=c++17 -O2 gridlock.cpp -o gridlock \
-  -framework Cocoa -framework OpenGL -framework CoreText \
-  -framework CoreGraphics -framework AudioToolbox
-./gridlock
+git clone https://github.com/freapsy/gridlock-02.git
+cd gridlock-02/macos-fps
+make -j3 app
+open "build/GRIDLOCK '02 FPS.app"
 ```
 
-The game uses macOS frameworks and needs no extra assets or libraries.
+[Controls, screenshots and tests](macos-fps/) · [Credits and permissions](macos-fps/CREDITS.md) · [Contribute](CONTRIBUTING.md)
 
-## First ride
+![A Civic, a record store, the phone and the optional bodycam light](macos-fps/docs/midtown.jpg)
 
-Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land a trick or wreck a car, then hit **Z** to watch the replay.
+## Help improve this version
 
-| Key | Action |
-| --- | --- |
-| WASD or arrow keys | Move or steer |
-| Mouse | Look around |
-| F | Get in or out of a vehicle |
-| G | Get on or off the skateboard |
-| Space | Jump, ollie, hop or use the handbrake |
-| Shift | Sprint, manual or wheelie |
-| E | Talk, buy something or answer the phone |
-| M | Open the city map |
-| Z | Replay the last trick, stunt or crash |
-| Tab | Show all controls |
-| Esc | Pause |
+We’d love M1 Air performance reports, animation fixes and physics improvements. [Open an issue](https://github.com/freapsy/gridlock-02/issues/new) or send a pull request to **freapsy/gridlock-02** on **main**. If you share a clip on X, include the commit and a link here so others can try your changes.
 
-Progress is saved in `~/Library/Application Support/GRIDLOCK 02/save.txt`.
+![A storefront before and after damage](macos-fps/docs/facade.jpg)
+
+## Where the game came from
+
+Bijan Bowen made the original city, vehicles, missions and skating game. The original [single C++ file](gridlock.cpp) remains in the root. The [Mac edition](macos-fps/) integrates community work by donpimponnousacondom-afk and NanoBotAgent with a Metal renderer and first-person gameplay. This is an independent fork.
+
+The four Mac platform files listed in [Credits](macos-fps/CREDITS.md) are MIT-licensed. There is no project-wide open-source license for the combined game. See the [upstream licensing discussion](https://github.com/OminousIndustries/gridlock-02/issues/9).

@@ -1,0 +1,15 @@
+build/
+*.app
+.DS_Store
+*.xcuserstate
+.env
+.env.*
+save*.txt
+ifone.txt
+IFONE Photos/
+HANDOFF.md
+WERKSTATT.md
+ROADMAP.md
+*.log
+*.key
+*.pem
